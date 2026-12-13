@@ -4,8 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5563'/%3E%3Cpath d='M17 34l11 11 19-23' fill='none' stroke='%23f0b23e' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <title>Tryout CPNS — Simulasi SKD CAT</title>
+<meta name="description" content="Tryout CPNS simulasi SKD ala CAT: 110 soal TWK, TIU, dan TKP dalam 100 menit dengan passing grade resmi 65/80/166. Paket #1 gratis tanpa daftar, plus drilling per topik dan pembahasan lengkap." />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:title" content="Tryout CPNS — Simulasi SKD CAT" />
+<meta property="og:description" content="Latihan SKD 110 soal (TWK 30 · TIU 35 · TKP 45) dengan timer 100 menit dan passing grade resmi. Paket #1 gratis, langsung mulai tanpa daftar." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -115,6 +120,30 @@ ul.feat li{margin-bottom:5px}
 .modal{background:var(--surface);border-radius:16px;max-width:440px;width:100%;padding:22px;box-shadow:var(--shadow)}
 .hidden{display:none!important}
 footer.site{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink2);font-size:.86rem}
+/* ===== Navbar lengket ===== */
+.topnav{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.topnav-in{max-width:1060px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:6px}
+.topnav .brand{font-weight:800;color:var(--brand);margin-right:auto;white-space:nowrap}
+.topnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem;padding:7px 10px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:var(--surface2)}
+@media(max-width:560px){.topnav .brand{display:none}.topnav-in{justify-content:space-between;padding:6px 8px}.topnav a{font-size:.86rem;padding:7px 6px}}
+section[id]{scroll-margin-top:64px}
+/* ===== Tombol WhatsApp melayang ===== */
+.wa-float{transition:transform .25s ease,opacity .25s ease;position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;width:54px;height:54px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(16,35,46,.28)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+@media(max-width:560px){.wa-float{right:auto;left:12px;width:44px;height:44px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.wa-float svg{width:24px;height:24px}}
+body.exam-active .wa-float,body.exam-active .topnav{display:none}
+.wa-float.wa-hidden{display:none}
+/* ===== Kartu paket: CTA sejajar di bawah ===== */
+.pack-card{display:flex;flex-direction:column}
+.pack-card .btn{margin-top:auto}
+/* ===== Placeholder kode akses tidak ikut uppercase ===== */
+#inp-code::placeholder{text-transform:none}
+/* ===== FAQ ===== */
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:none}
+.faq summary{font-weight:700;cursor:pointer;padding:10px 2px}
+.faq details p{color:var(--ink2);margin:0 2px 12px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-weight:600;z-index:60;box-shadow:var(--shadow);max-width:92vw;text-align:center}
 </style>
 </head>
@@ -122,6 +151,16 @@ footer.site{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);co
 
 <!-- ================= HOME ================= -->
 <div id="view-home">
+  <nav class="topnav" aria-label="Navigasi cepat">
+    <div class="topnav-in">
+      <span class="brand">Tryout CPNS</span>
+      <a href="#sec-tryout">Tryout</a>
+      <a href="#sec-drilling">Drilling</a>
+      <a href="#premium">Harga</a>
+      <a href="#sec-faq">FAQ</a>
+      <a href="#sec-riwayat">Riwayat</a>
+    </div>
+  </nav>
   <div class="wrap">
     <div class="hero">
       <h1>Tryout CPNS — Simulasi SKD ala CAT</h1>
@@ -143,20 +182,20 @@ footer.site{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);co
       <p class="small muted" id="name-hello" style="margin:8px 0 0"></p>
     </div>
 
-    <section>
+    <section id="sec-tryout">
       <h2>Pilih Paket Tryout</h2>
       <div class="grid cols3">
-        <div class="card">
+        <div class="card pack-card">
           <div class="pack-head"><h3>Paket #1</h3><span class="badge free">Gratis</span></div>
           <p class="pack-meta">110 soal · TWK 30 · TIU 35 · TKP 45<br />Pembahasan per soal + analisis topik.</p>
           <button class="btn primary block" data-start-pack="p1">Mulai Paket #1</button>
         </div>
-        <div class="card">
+        <div class="card pack-card">
           <div class="pack-head"><h3>Paket #2</h3><span class="badge prem" data-prem-badge>Premium</span></div>
           <p class="pack-meta">110 soal baru, beda total dari Paket #1.<br />TWK 30 · TIU 35 · TKP 45 + pembahasan.</p>
           <button class="btn primary block" data-start-pack="p2">Mulai Paket #2</button>
         </div>
-        <div class="card">
+        <div class="card pack-card">
           <div class="pack-head"><h3>Paket #3 Advanced</h3><span class="badge adv" data-adv-badge>Advanced</span></div>
           <p class="pack-meta">110 soal paling mutakhir mengikuti <b>kisi-kisi SKD 2026</b>: TWK didominasi kasus integritas ASN, TIU memakai penalaran induktif &amp; matriks 3×3. Hanya paket ini yang punya <b>Pembahasan Plus</b>, <b>Analisis Waktu per Soal</b>, dan <b>Rencana Belajar 7 Hari</b>. Tier Advanced juga membuka <b>Mode Acak Anti-Ulang</b>.</p>
           <button class="btn primary block" data-start-pack="p3">Mulai Paket #3</button>
@@ -172,7 +211,7 @@ footer.site{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);co
         <p class="small" id="acak-progress" style="font-weight:700;margin-bottom:6px">Memuat progres anti-ulang…</p>
         <p class="small muted" id="acak-pool-note" style="margin-bottom:14px"></p>
         <h3 style="margin-top:6px">Kuota Topik per Subtes</h3>
-        <p class="small muted">Kuota dihitung dari proporsi topik aktual di seluruh bank soal 440, dibulatkan dengan metode sisa-terbesar supaya total per subtes pas 30/35/45.</p>
+        <p class="small muted">Kuota dihitung dari proporsi topik aktual di seluruh bank soal 440, dibulatkan dengan metode sisa-terbesar supaya total per subtes pas 30/35/45. Topik berkuota 0 proporsinya sangat kecil di bank sehingga tidak ditarik di sesi Mode Acak — topik itu tetap bisa dilatih lewat Drilling per topik di bawah.</p>
         <div style="overflow-x:auto;margin-bottom:16px">
           <table class="cmp" id="acak-quota-table">
             <thead><tr><th>Subtes</th><th>Topik</th><th class="c">Kuota soal</th></tr></thead>
@@ -187,7 +226,7 @@ footer.site{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);co
       </div>
     </section>
 
-    <section>
+    <section id="sec-drilling">
       <h2>Drilling — Latihan Cepat</h2>
       <div class="grid cols2">
         <div class="card">
@@ -197,7 +236,7 @@ footer.site{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);co
         </div>
         <div class="card">
           <div class="pack-head"><h3>Drilling Premium</h3><span class="badge prem" data-prem-badge>Premium</span></div>
-          <p class="pack-meta">Latihan dari bank soal sesuai tier kamu — Premium: Paket #1 + #2 (220 soal); Advanced: seluruh bank 440 soal (termasuk bank pool). Bisa dipilih <b>per subtes</b> atau <b>per topik</b> (mis. khusus TIU Deret Angka).</p>
+          <p class="pack-meta">Latihan dari bank soal sesuai tier kamu — Premium: Paket #1 + #2 (220 soal); Advanced: seluruh bank 440 soal (termasuk bank pool). Bisa dipilih <b>per subtes</b> atau <b>per topik</b> (mis. khusus TIU Numerik — Deret).</p>
           <div class="grid" style="gap:10px">
             <div>
               <label class="flabel" for="sel-sub">Subtes</label>
@@ -208,6 +247,7 @@ footer.site{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);co
               <select id="sel-topic"></select>
             </div>
             <button class="btn primary block" id="btn-drill-prem">Mulai Drilling Premium</button>
+            <p class="small muted" style="margin:0">Daftar topik di dropdown mengikuti bank soal tier kamu (Premium: Paket #1 + #2; Advanced: seluruh bank 440), jadi topik yang hanya ada di paket lain baru muncul setelah tier-nya aktif. Nama topiknya sama persis dengan tabel kuota Mode Acak di atas.</p>
           </div>
         </div>
       </div>
@@ -305,79 +345,43 @@ footer.site{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);co
       </div>
     </section>
 
-    <section>
+    <section id="sec-faq">
+      <h2>Pertanyaan yang Sering Ditanyakan</h2>
+      <div class="card faq">
+        <details>
+          <summary>Paket #1 beneran gratis?</summary>
+          <p>Beneran. Paket #1 berisi 110 soal (TWK 30 · TIU 35 · TKP 45) dengan timer 100 menit, pembahasan per soal, dan analisis topik — tanpa daftar, langsung bisa dikerjakan. Drilling Gratis 10 soal juga gratis.</p>
+        </details>
+        <details>
+          <summary>Apa bedanya Premium dan Advanced?</summary>
+          <p>Premium (Rp39.000) membuka Paket #2, Analisis Mendalam, drilling per subtes &amp; per topik dari 220 soal, dan unduh pembahasan Paket #1 &amp; #2. Advanced (Rp69.000) berisi semua itu plus Paket #3 sesuai kisi-kisi SKD 2026, Pembahasan Plus, Analisis Waktu per Soal, Rencana Belajar 7 Hari, Mode Acak Anti-Ulang, dan drilling dari seluruh bank 440 soal. Sudah punya Premium? Upgrade ke Advanced cukup Rp30.000.</p>
+        </details>
+        <details>
+          <summary>Setelah bayar, bagaimana cara mengaktifkan paketnya?</summary>
+          <p>Pembayaran lewat Lynk.id (QRIS, e-wallet, transfer bank). Setelah pembayaran terkonfirmasi, kamu menerima kode akses — masukkan kode itu di kolom aktivasi pada bagian Premium &amp; Advanced di halaman ini, lalu paketmu langsung terbuka.</p>
+        </details>
+        <details>
+          <summary>Passing grade-nya berapa?</summary>
+          <p>Mengacu ketentuan SKD: TWK 65, TIU 80, dan TKP 166. Hasil tryoutmu dibandingkan ke angka itu per subtes, jadi kelihatan subtes mana yang masih di bawah ambang.</p>
+        </details>
+        <details>
+          <summary>Ini soal resmi BKN?</summary>
+          <p>Bukan. Semua soal di sini adalah soal latihan orisinal yang disusun mengikuti kisi-kisi SKD, dengan format, durasi, dan passing grade yang sama seperti ujian aslinya.</p>
+        </details>
+        <details>
+          <summary>Skor dan riwayatku tersimpan di mana?</summary>
+          <p>Di perangkat ini (browser yang kamu pakai). Kalau ganti HP atau browser, riwayat dan aktivasi kode perlu dimasukkan lagi — simpan kode aksesmu baik-baik.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="sec-riwayat">
       <h2>Riwayat Hasil Kamu</h2>
       <div class="card" id="history-body"><p class="muted">Belum ada hasil. Kerjakan Paket #1 gratis untuk mulai.</p></div>
     </section>
 
-    <section>
-      <h2>Pertanyaan Umum</h2>
-      <style>
-        .acc{padding:0;margin:0 0 12px;overflow:hidden}
-        .acc summary{list-style:none;cursor:pointer;font-weight:700;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-        .acc summary::-webkit-details-marker{display:none}
-        .acc summary::after{content:"\25B8";flex:none;transition:transform .15s ease}
-        .acc[open] summary::after{transform:rotate(90deg)}
-        .acc .acc-body{padding:0 20px 16px}
-        .acc .acc-body p{margin:0}
-      </style>
-      <details class="card acc">
-        <summary>Apakah ada tryout yang gratis?</summary>
-        <div class="acc-body"><p class="muted">Ada. Paket #1 berisi 110 soal lengkap (TWK 30, TIU 35, TKP 45) dan bisa langsung dikerjakan gratis tanpa daftar akun.</p></div>
-      </details>
-      <details class="card acc">
-        <summary>Apa perbedaan Premium dan Advanced?</summary>
-        <div class="acc-body"><p class="muted">Premium (Rp39.000) membuka Paket #2, Analisis Mendalam, Drilling per topik, dan Unduh Pembahasan Paket #1–2. Advanced (Rp69.000) mencakup semua isi Premium ditambah Paket #3 Advanced sesuai kisi-kisi SKD 2026, Pembahasan Plus, Analisis Waktu per Soal, Rencana Belajar 7 Hari otomatis, dan Mode Acak Anti-Ulang dari bank 440 soal. Pemilik Premium bisa upgrade ke Advanced cukup dengan membayar selisih Rp30.000.</p></div>
-      </details>
-      <details class="card acc">
-        <summary>Bagaimana cara membeli dan mengaktifkan akses?</summary>
-        <div class="acc-body"><p class="muted">Klik tombol beli pada paket yang dipilih, selesaikan pembayaran di Lynk.id (QRIS, e-wallet, atau transfer bank). Setelah pembayaran terkonfirmasi, kode akses dikirimkan kepada Anda — masukkan kode tersebut di halaman ini dan paket langsung terbuka di perangkat Anda.</p></div>
-      </details>
-      <details class="card acc">
-        <summary>Apakah soal-soalnya sesuai kisi-kisi CPNS 2026?</summary>
-        <div class="acc-body"><p class="muted">Ya. Paket #3 Advanced disusun mengikuti KepmenPANRB Nomor 674 Tahun 2026, termasuk perubahan TIU: penalaran induktif menggantikan analogi kata, penalaran matriks menggantikan ketidaksamaan figural, dan perbandingan kuantitatif hingga tiga data. Semua soal adalah soal latihan yang ditulis sendiri, bukan soal resmi BKN.</p></div>
-      </details>
-      <details class="card acc">
-        <summary>Berapa passing grade SKD 2026?</summary>
-        <div class="acc-body"><p class="muted">TWK 65, TIU 80, TKP 166 — sesuai ketentuan resmi KepmenPANRB 674/2026. Skor hasil tryout Anda selalu ditampilkan berdampingan dengan passing grade ini.</p></div>
-      </details>
-      <details class="card acc">
-        <summary>Bisakah dikerjakan lewat HP?</summary>
-        <div class="acc-body"><p class="muted">Bisa. Situs ini berjalan di browser HP, tablet, maupun komputer tanpa memasang aplikasi. Riwayat hasil tersimpan di perangkat yang Anda pakai, jadi kerjakan selalu dari perangkat yang sama.</p></div>
-      </details>
-      <details class="card acc">
-        <summary>Apakah tryout ini menjamin saya lulus CPNS?</summary>
-        <div class="acc-body"><p class="muted">Tidak ada jaminan kelulusan. Tryout ini adalah alat latihan dan evaluasi — hasil sebenarnya ditentukan oleh ujian resmi dan persiapan Anda.</p></div>
-      </details>
-      <details class="card acc">
-        <summary>Bagaimana jika kode akses saya tidak bisa dipakai?</summary>
-        <div class="acc-body"><p class="muted">Hubungi kami melalui tombol WhatsApp di halaman ini — kode yang bermasalah karena kesalahan teknis dari sisi kami akan diganti atau pembelian Anda dikembalikan. Ketentuan lengkap ada di bagian Kebijakan Pengembalian di bawah.</p></div>
-      </details>
-    </section>
-
-    <section>
-      <h2>Kebijakan Pengembalian &amp; Ketentuan</h2>
-      <details class="card acc">
-        <summary>Refund untuk kode yang belum diaktifkan</summary>
-        <div class="acc-body small muted"><p>Kode akses yang belum pernah diaktifkan dapat diajukan pengembalian dana penuh paling lambat 3 hari sejak pembelian, melalui WhatsApp penjual dengan menyertakan bukti pembayaran.</p></div>
-      </details>
-      <details class="card acc">
-        <summary>Kode yang sudah diaktifkan</summary>
-        <div class="acc-body small muted"><p>Kode yang sudah diaktifkan tidak dapat dikembalikan, karena akses digitalnya telah terbuka penuh.</p></div>
-      </details>
-      <details class="card acc">
-        <summary>Kesalahan teknis dari sisi kami</summary>
-        <div class="acc-body small muted"><p>Jika kode tidak dapat digunakan karena kesalahan teknis dari sisi kami, Anda dapat memilih kode pengganti atau pengembalian dana penuh.</p></div>
-      </details>
-      <details class="card acc">
-        <summary>Hal yang bukan alasan refund</summary>
-        <div class="acc-body small muted"><p>Skor rendah atau hasil tryout yang tidak sesuai harapan bukan merupakan alasan pengembalian dana.</p></div>
-      </details>
-      <p class="small muted" style="margin:14px 4px 0">luluscpns.my.id adalah platform latihan independen dan tidak berafiliasi dengan BKN, KemenPANRB, atau instansi pemerintah mana pun. Seluruh soal adalah soal latihan buatan sendiri dan bukan soal resmi ujian CPNS.</p>
-    </section>
-
     <footer class="site">
-      Soal-soal di halaman ini adalah soal latihan orisinal yang disusun mengikuti kisi-kisi SKD — bukan soal resmi BKN. Passing grade mengacu pada ketentuan SKD: TWK 65, TIU 80, TKP 166. Skor &amp; riwayat tersimpan di perangkat ini.
+      Soal-soal di halaman ini adalah soal latihan orisinal yang disusun mengikuti kisi-kisi SKD — bukan soal resmi BKN. Passing grade mengacu pada ketentuan SKD: TWK 65, TIU 80, TKP 166. Skor &amp; riwayat tersimpan di perangkat ini. Ada pertanyaan soal paket atau kode akses? <a href="https://wa.me/6281225714088?text=Halo%2C%20saya%20mau%20tanya%20soal%20Tryout%20CPNS." target="_blank" rel="noopener">Chat WhatsApp</a>.
     </footer>
   </div>
 </div>
@@ -453,6 +457,9 @@ footer.site{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);co
   </div>
 </div>
 
+<a class="wa-float wa-hidden" href="https://wa.me/6281225714088?text=Halo%2C%20saya%20mau%20tanya%20soal%20Tryout%20CPNS." target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1 4.4 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.8-1.2-4.3C7.8 11.1 11.5 7.4 16 7.4s8.2 3.7 8.2 8.2-3.7 9.2-8.2 9.2zm4.5-6.9c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-2.3-1.1-3.8-2-5.3-4.6-.4-.7.4-.6 1.1-2.1.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 4.1 1.1 2.4 2.5 3.9 4.3 5.1 1.6 1.1 2.3 1.2 3.1 1.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>
+</a>
 <div id="modal-root"></div>
 <div id="toast-root"></div>
 
@@ -466,9 +473,9 @@ footer.site{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);co
    wireBuy() mengarahkan tombol beli ke link ini dan menampilkan catatan
    pembayaran; bila sebuah URL dikosongkan, tombolnya kembali menampilkan
    pemberitahuan "sedang disiapkan". */
-var LYNK_URL_PREMIUM  = "http://lynk.id/irsyad218/kdjzweyzv7vm/checkout";
-var LYNK_URL_ADVANCED = "http://lynk.id/irsyad218/0436yw4q494z/checkout";
-var LYNK_URL_UPGRADE  = "http://lynk.id/irsyad218/118z9p13yyny/checkout";
+var LYNK_URL_PREMIUM  = "https://lynk.id/irsyad218/kdjzweyzv7vm/checkout";
+var LYNK_URL_ADVANCED = "https://lynk.id/irsyad218/0436yw4q494z/checkout";
+var LYNK_URL_UPGRADE  = "https://lynk.id/irsyad218/118z9p13yyny/checkout";
 
 /* Kode akses disimpan hanya sebagai hash SHA-256 — kode aslinya hanya
    dipegang penjual dan dibagikan ke pembeli setelah pembayaran.
@@ -533,7 +540,9 @@ var LETTERS = ["A","B","C","D","E"];
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-function toast(msg){ $("toast-root").innerHTML = '<div class="toast">'+esc(msg)+'</div>'; setTimeout(function(){ $("toast-root").innerHTML=""; }, 3400); }
+var _toastTimer = null;
+function toast(msg){ $("toast-root").innerHTML = '<div class="toast">'+esc(msg)+'</div>'; clearTimeout(_toastTimer); _toastTimer = setTimeout(function(){ $("toast-root").innerHTML=""; }, 3400); }
+function clearToast(){ clearTimeout(_toastTimer); $("toast-root").innerHTML = ""; }
 
 /* ===== Penyimpanan lokal (perangkat peserta) ===== */
 var store = {
@@ -716,7 +725,7 @@ function renderAcakQuota(){
     if (!poolSub.length) return;
     var quotas = computeTopicQuotas(poolSub, ACAK_NEED[s]);
     Object.keys(quotas).sort(function(a, b){ return quotas[b] - quotas[a] || (a < b ? -1 : 1); }).forEach(function(t){
-      if (quotas[t] <= 0) return; /* topik kuota 0 tidak ditampilkan agar tidak membingungkan */
+      /* topik kuota 0 tetap ditampilkan agar daftar topik sama persis dengan bank soal */
       html += '<tr><td><b>'+s+'</b></td><td>'+esc(t)+'</td><td class="c">'+quotas[t]+'</td></tr>';
     });
   });
@@ -741,6 +750,8 @@ var S = null; // {title, mode, questions, answers, flags, cur, deadline, timerId
 function startExam(title, questions, mode, timed, seconds){
   S = { title:title, mode:mode, questions:questions, answers:questions.map(function(){return null;}), flags:{}, cur:0, timed:!!timed, deadline: timed ? Date.now()+seconds*1000 : null, timerId:null,
         times:questions.map(function(){return 0;}), displayedIdx:null, shownAt:null, pack:null };
+  clearToast();
+  document.body.classList.add("exam-active");
   $("view-home").classList.add("hidden"); $("view-result").classList.add("hidden"); $("view-exam").classList.remove("hidden");
   $("exam-title").textContent = title;
   window.scrollTo(0,0);
@@ -830,6 +841,7 @@ function finishExam(auto){
   renderHistory(); renderAnalysis(); renderAcakHome();
 }
 function showResult(sess, sc){
+  document.body.classList.remove("exam-active");
   $("view-exam").classList.add("hidden"); $("view-home").classList.add("hidden"); $("view-result").classList.remove("hidden");
   window.scrollTo(0,0);
   var isTry = sess.mode === "tryout" || sess.mode === "acak";
@@ -1094,6 +1106,7 @@ function gateTier(need, feature){
     msg = feature + " adalah fitur Premium (Rp39.000) — aktifkan dengan kode akses atau beli dulu.";
   }
   toast(msg);
+  document.body.classList.remove("exam-active");
   $("view-exam").classList.add("hidden"); $("view-result").classList.add("hidden"); $("view-home").classList.remove("hidden");
   setTimeout(function(){ var el = $("premium"); if (el) el.scrollIntoView({ behavior:"smooth" }); }, 60);
 }
@@ -1244,6 +1257,7 @@ $("btn-submit-top").addEventListener("click", askSubmit);
 $("btn-quit").addEventListener("click", function(){
   confirmModal('<h3>Keluar dari ujian?</h3><p>Jawaban sesi ini tidak disimpan.</p>', "Ya, Keluar", function(){
     if (S && S.timerId) clearInterval(S.timerId); S = null;
+    document.body.classList.remove("exam-active");
     $("view-exam").classList.add("hidden"); $("view-home").classList.remove("hidden"); window.scrollTo(0,0);
   });
 });
@@ -1251,6 +1265,30 @@ $("btn-back-home").addEventListener("click", function(){
   $("view-result").classList.add("hidden"); $("view-home").classList.remove("hidden"); window.scrollTo(0,0);
   renderAcakHome();
 });
+
+/* Tombol WA: di mobile baru muncul setelah area kartu awal terlewati
+   (gulir ke atas atau dekat bawah halaman) supaya tidak menutupi badge,
+   judul, atau isi kartu; sembunyi lagi saat gulir ke bawah. Di desktop
+   selalu tampil karena konten terpusat dan tombol ada di margin. */
+(function(){
+  var wa = document.querySelector(".wa-float");
+  if (!wa) return;
+  var lastY = window.scrollY || 0, ticking = false;
+  function update(){
+    var y = window.scrollY || 0;
+    if (window.innerWidth > 560){ wa.classList.remove("wa-hidden"); lastY = y; return; }
+    var nearBottom = y + window.innerHeight > document.documentElement.scrollHeight - 320;
+    var show = nearBottom || (y > 520 && y < lastY);
+    wa.classList.toggle("wa-hidden", !show);
+    lastY = y;
+  }
+  update();
+  window.addEventListener("scroll", function(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function(){ update(); ticking = false; });
+  }, { passive:true });
+  window.addEventListener("resize", update);
+})();
 
 /* ===== Init ===== */
 (function init(){
@@ -1269,12 +1307,6 @@ $("btn-back-home").addEventListener("click", function(){
   fillTopics(); refreshPremiumUi(); renderHistory();
 })();
 </script>
-<style>
-.wa-float{position:fixed;bottom:18px;right:18px;z-index:999;width:56px;height:56px;border-radius:50%;background:#25D366;box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
-.wa-float:hover{transform:scale(1.06);box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.wa-float svg{width:30px;height:30px;display:block}
-</style>
-<a class="wa-float" href="https://wa.me/6281225714088?text=Halo%2C%20saya%20mau%20tanya%20tentang%20Tryout%20CPNS%20di%20luluscpns.my.id" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e65a019caad4401bbcd0d15107071b69"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
